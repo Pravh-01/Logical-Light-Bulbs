@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body{
+            overflow: hidden;
+            background-color: gray;
+        }
+        .gole {
+            width: 90vw;
+            padding: 16px;
+            height: 100vh;
+            margin: auto;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+        .gola {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            position: absolute;
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
+            transform: translateY(-150px);
+            animation: move 16s ease infinite;
+        }
+        .other{
+            position: absolute;
+            color: white;
+            font-size: 24px;
+            padding: 10px 16px;
+            background-color: rgba(111, 111, 111);
+            border-radius: 16px;
+            
+            z-index: 3;
+            right: 8px;
+            top: 8px;
+            transform: translateX(-8px, -8px);
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+
+        }
+        .score, .delay{
+            text-align: center;
+            padding: 4px 0;
+            background-color: rgba(222, 222, 222, 0.5);
+            border-radius:8px;
+        }
+        .delay{
+            font-size: 20px;
+        }
+        .buttons{
+            display: flex;
+            gap: 8px;
+        }
+        button{
+            width: 40px;
+            height: 40px;
+            font-size: 32px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 8px;
+            border: none;
+
+            padding: 10px 16px;
+
+        }
+        @keyframes move {
+            to{
+                transform: translateY(1000px);
+            }   
+        }
+        .congrats{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(115, 255, 115);
+            font-size: 44px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="other">
+        <h3>Score :</h3>
+        <h3 class="score">0</h3>
+        <h3>Delay</h3>
+        <p class="delay"></p>
+        <div class="buttons">
+            <button class="more">+</button>
+            <button class="less">-</button>
+        </div>
+    </div>
+    <div class="gole"></div>
+    
+    <script>
+        let gole = document.querySelector('.gole');
+        let score = document.querySelector('.score');
+        let delay = document.querySelector('.delay')
+        
+        let speed = 2500;
+        delay.innerHTML = `${speed}ms`
+        
+        let scoreNow = 0;
+
+        let less = document.querySelector('.less')
+        let more = document.querySelector('.more')
+
+        less.addEventListener('click', ()=>{
+            speed -= 500;
+            console.log('appearing delay', (speed), 'ms');
+            delay.innerHTML = `${speed}ms`
+            
+        })
+        more.addEventListener('click', ()=>{
+            speed += 500;
+            console.log('appearing delay', (speed), 'ms');
+            delay.innerHTML = `${speed}ms`
+            
+        })
+
+        setInterval(() => {
+            
+            if(scoreNow == 100 || scoreNow == 500){
+                let congrats = document.createElement('div');
+                congrats.className = 'gola';
+                congrats.classList.add('congrats');
+                congrats.innerText='👑'
+                gole.appendChild(congrats);
+
+                congrats.addEventListener('click', ()=>{
+                congrats.style.display = 'none';
+                congrats.style.userSelect = 'none';
+                congrats.style.touchAction= 'none';
+                score.innerHTML = `${scoreNow++}` ;
+            })
+            }
+
+            let gola = document.createElement('div');
+            gola.className = 'gola';
+            gole.appendChild(gola);
+
+            let x = Math.floor(Math.random() * 1500)
+            let y = Math.floor(Math.random() * 1000)
+
+            gola.style.translate = `${x}px`
+
+            gola.addEventListener('click', ()=>{
+                gola.style.display = 'none';
+                gola.style.userSelect = 'none';
+                gola.style.touchAction= 'none';
+                score.innerHTML = `${scoreNow++}` ;
+            })
+        }, speed);
+
+
+
+    </script>
+</body>
+
+</html>
